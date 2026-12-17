@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Olha Titova | Ingénierie Pédagogique, RH & Technologies de l’Apprentissage</title>
 
+    <!-- Favicon (иконка во вкладке браузера: синий квадрат с инициалами OT) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='28' letter-spacing='-1'%3EOT%3C/text%3E%3C/svg%3E">
+
     <meta name="description" content="Portfolio d’Olha Titova, spécialiste RH à Genève et auditrice du Master MALTT (UNIGE). Dispositifs de formation numériques pour adultes, centrés sur l’expérience apprenant et les situations de vie concrètes.">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,11 +27,6 @@
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(8px);
         }
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
     </style>
 </head>
 <body>
@@ -37,13 +35,13 @@
 <script type="text/babel">
     const Nav = () => (
         <nav className="fixed top-0 w-full z-50 glass-nav border-b border-gray-100">
-            <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-                <span className="text-lg font-bold tracking-tight uppercase">Olha Titova</span>
-                <div className="space-x-8 text-[11px] font-bold uppercase tracking-widest text-gray-500">
+            <div className="max-w-5xl mx-auto px-5 py-3 flex justify-between items-center">
+                <span className="text-base font-bold tracking-tight uppercase">Olha Titova</span>
+                <div className="space-x-6 text-[11px] font-bold uppercase tracking-widest text-gray-500">
                     <a href="#projets" className="hover:text-black transition">Projets</a>
                     <a href="#about" className="hover:text-black transition">À Propos</a>
                     <a href="#collab" className="hover:text-black transition">Collaborations</a>
-                    <a href="https://www.linkedin.com/in/olhatitova/" target="_blank" rel="noreferrer" className="text-blue-600">
+                    <a href="https://www.linkedin.com/in/olhatitova/" target="_blank" rel="noreferrer" className="text-blue-600 hover:text-blue-700">
                         LinkedIn ↗
                     </a>
                 </div>
@@ -53,13 +51,15 @@
 
     const ProjectSmall = ({ title, desc, link, tags }) => (
         <a href={link} target="_blank" rel="noreferrer"
-           className="block p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors border border-gray-100">
-            <h4 className="font-bold text-gray-900 mb-2">{title}</h4>
-            <p className="text-sm text-gray-500 mb-4 leading-relaxed">{desc}</p>
-            <div className="flex flex-wrap gap-2">
+           className="flex flex-col justify-between p-5 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors border border-gray-100">
+            <div>
+                <h4 className="font-bold text-gray-900 text-sm mb-1.5">{title}</h4>
+                <p className="text-xs text-gray-500 mb-3 leading-relaxed">{desc}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
                 {tags.map(tag => (
                     <span key={tag}
-                          className="text-[9px] font-bold uppercase px-2 py-1 bg-white border border-gray-200 text-gray-400 rounded">
+                          className="text-[9px] font-bold uppercase px-2 py-0.5 bg-white border border-gray-200 text-gray-400 rounded">
                         {tag}
                     </span>
                 ))}
@@ -69,258 +69,235 @@
 
     const App = () => {
         return (
-            <div className="min-h-screen pt-24">
+            <div className="min-h-screen pt-14">
                 <Nav />
 
-                {/* HERO & ABOUT */}
-                <header className="max-w-6xl mx-auto px-6 py-12 md:py-20 border-b border-gray-50">
-                    <div className="grid md:grid-cols-12 gap-12 items-start">
+                {/* HERO & ABOUT — КОМПАКТНЫЙ ПЕРВЫЙ ЭКРАН */}
+                <header className="max-w-5xl mx-auto px-5 py-8 border-b border-gray-100">
+                    <div className="grid md:grid-cols-12 gap-8 items-center">
                         <div className="md:col-span-7">
-                            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-6">
+                            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 leading-tight mb-3">
                                 Ingénierie Pédagogique <br/>
-                                <span className="text-blue-600 font-bold">& Expérience Apprenant</span>
+                                <span className="text-blue-600">&amp; Expérience Apprenant</span>
                             </h1>
-                            <p className="text-lg text-gray-600 leading-relaxed mb-4 font-medium">
+                            <p className="text-base text-gray-600 leading-relaxed mb-3 font-medium">
                                 Forte d’une solide expertise en gestion des ressources humaines, je conçois et 
-                                expérimente aujourd’hui à Genève des dispositifs de formation numériques pour adultes, 
-                                ancrés dans les réalités du terrain et les besoins concrets des usagers.
+                                expérimente à Genève des dispositifs de formation numériques pour adultes, 
+                                ancrés dans les réalités du terrain.
                             </p>
-                            <p className="text-sm text-gray-500 leading-relaxed max-w-xl">
+                            <p className="text-xs text-gray-500 leading-relaxed max-w-xl">
                                 Après plus de quinze ans en Talent Acquisition, je me réoriente vers les technologies
                                 de l’apprentissage et l’accompagnement de publics adultes, notamment au sein
                                 d’institutions publiques et du secteur social.
                             </p>
                         </div>
 
-                        <div id="about" className="md:col-span-5 bg-blue-50 p-8 rounded-2xl">
-                            <div className="flex flex-col items-center mb-4">
+                        <div id="about" className="md:col-span-5 bg-blue-50/80 p-5 rounded-2xl border border-blue-100/60">
+                            <div className="flex items-center gap-3.5 mb-3">
                                 <img src="photo.jpg" alt="Portrait d'Olha Titova"
-                                     className="w-24 h-24 rounded-full object-cover shadow-md border border-blue-100 mb-3" />
-                                <h2 className="text-[10px] font-black uppercase tracking-widest text-blue-400">
-                                    Mon Profil
-                                </h2>
+                                     className="w-14 h-14 rounded-full object-cover shadow-sm border border-blue-100 shrink-0" />
+                                <div>
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-blue-500">
+                                        Mon Profil
+                                    </h2>
+                                    <p className="text-xs font-semibold text-blue-950">
+                                        RH (15 ans) • Master MALTT (UNIGE)
+                                    </p>
+                                </div>
                             </div>
-                            <p className="text-sm text-blue-900 leading-relaxed mb-3">
-                                Experte RH avec 15 ans d'expérience (Ukraine), j'ai enrichi mon profil à Genève 
-                                par une mesure d'insertion professionnelle (ADR) à l'Hospice général.
+                            <p className="text-xs text-blue-900 leading-relaxed mb-2">
+                                Experte RH (Ukraine), j'ai enrichi mon profil à Genève par une mesure d'insertion (ADR) 
+                                à l'Hospice général et le Master MALTT pour lier technologies et pédagogie sur le terrain.
                             </p>
-                            <p className="text-sm text-blue-900 leading-relaxed mb-3">
-                                En tant qu'auditrice au Master MALTT (UNIGE), j'ai pu lier technologies et 
-                                pédagogie pour créer des projets de terrain qui rendent l'apprentissage plus 
-                                accessible et centré sur l'humain.
-                            </p>
-                            <p className="text-sm text-blue-900 leading-relaxed">
-                                Mes centres d’intérêt : clarification de sujets complexes, conception de modules 
-                                digitaux pour adultes, ergonomie des dispositifs de
-                                formation et collaboration avec des équipes pluridisciplinaires.
+                            <p className="text-xs text-blue-900/90 leading-relaxed">
+                                <span className="font-semibold">Focus :</span> clarification de sujets complexes, modules 
+                                digitaux pour adultes, ergonomie pédagogique et collaboration pluridisciplinaire.
                             </p>
                         </div>
                     </div>
                 </header>
 
-                {/* MAIN PROJECTS */}
-                <section id="projets" className="max-w-6xl mx-auto px-6 py-16">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-8">
+                {/* MAIN PROJECTS — 2 КОЛОНКИ РЯДОМ */}
+                <section id="projets" className="max-w-5xl mx-auto px-5 py-10">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-5">
                         Réalisations Majeures
                     </h2>
 
-                    {/* PROJECT 1: LE GRAND TRI */}
-                    <div className="bg-gray-900 rounded-3xl overflow-hidden shadow-xl flex flex-col md:flex-row mb-10">
-                        <div className="md:w-1/2 p-10 md:p-16 text-white">
-                            <div className="text-blue-400 text-[10px] font-bold uppercase tracking-widest mb-2">
-                                Utilisé en atelier • Hospice général – « Vivre Ensemble »
+                    <div className="grid md:grid-cols-2 gap-6">
+                        {/* PROJECT 1: LE GRAND TRI */}
+                        <article className="bg-gray-900 rounded-2xl overflow-hidden shadow-md flex flex-col justify-between text-white">
+                            <div>
+                                <div className="bg-gray-800 p-4 border-b border-gray-700/70">
+                                    <div className="h-44 rounded-xl bg-gray-900 border border-gray-700 overflow-hidden flex items-center justify-center">
+                                        <img
+                                            src="photo1.jpg"
+                                            alt="Capture d’écran du module Le Grand Tri de Genève"
+                                            className="w-full h-full object-contain"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="p-6">
+                                    <div className="text-blue-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">
+                                        Hospice général • Atelier « Vivre Ensemble »
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2.5">Le Grand Tri de Genève</h3>
+
+                                    <p className="text-gray-300 text-xs leading-relaxed mb-3">
+                                        Dispositif ludo-pédagogique pour aider des adultes récemment arrivés à Genève à
+                                        comprendre les règles cantonales de tri des déchets à partir de situations concrètes.
+                                    </p>
+
+                                    <p className="text-gray-400 text-xs leading-relaxed mb-2">
+                                        <span className="font-semibold text-gray-200">Rôle :</span> Conception intégrale et
+                                        développement (HTML/CSS/JS) dans le cadre du Master MALTT, puis déploiement comme
+                                        dispositif pilote en atelier.
+                                    </p>
+                                    <p className="text-gray-400 text-xs leading-relaxed">
+                                        <span className="font-semibold text-gray-200">Objectif :</span> Permettre aux
+                                        participant·e·s de s’entraîner en autonomie en complément des séances en présentiel.
+                                    </p>
+                                </div>
                             </div>
-                            <h3 className="text-3xl font-bold mb-4">Le Grand Tri de Genève</h3>
 
-                            <p className="text-gray-300 mb-4 leading-relaxed text-sm">
-                                Dispositif ludo-pédagogique pour aider des adultes récemment arrivés à Genève à
-                                comprendre les règles cantonales de tri des déchets, à partir de situations du
-                                quotidien.
-                            </p>
-
-                            <p className="text-gray-400 mb-4 leading-relaxed text-sm">
-                                <span className="font-semibold text-gray-200">Contexte.</span> Projet développé dans le
-                                cadre du Master MALTT (UNIGE), en lien avec un atelier de l'Hospice général. Le module
-                                vient compléter des explications orales et des supports papier utilisés en séance.
-                            </p>
-
-                            <p className="text-gray-400 mb-4 leading-relaxed text-sm">
-                                <span className="font-semibold text-gray-200">Rôle.</span> Conception et réalisation 
-                                intégrale : de l’identification d’un besoin terrain à la programmation (HTML/CSS/JS). 
-                                Ce projet, né dans un cadre académique, a été proposé et déployé comme dispositif pilote 
-                                au sein des ateliers de l’Hospice Général.
-                            </p>
-
-                            <p className="text-gray-400 mb-6 leading-relaxed text-sm">
-                                <span className="font-semibold text-gray-200">Objectif.</span> Proposer un support
-                                interactif qui permette aux participant·e·s de s’entrainer en autonomie et de clarifier des
-                                points de doute.
-                            </p>
-
-                            <div className="flex flex-wrap items-center gap-3">
+                            <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-3">
                                 <a href="https://tecfaetu.unige.ch/etu-maltt/freya/titova4/stic-1/ex5/dispositif/index.html"
                                    target="_blank" rel="noreferrer"
-                                   className="inline-block bg-blue-600 text-white px-6 py-3 rounded-full text-sm font-bold hover:bg-blue-700 transition">
+                                   className="inline-block bg-blue-600 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-700 transition">
                                     Lancer la simulation ↗
                                 </a>
                                 <a href="https://tecfaetu.unige.ch/etu-maltt/freya/titova4/stic-1/ex5/rapport/index.html"
                                    target="_blank" rel="noreferrer"
                                    className="inline-block text-xs font-semibold text-gray-300 underline-offset-2 hover:underline">
-                                    Lire le rapport pédagogique ↗
+                                    Rapport pédagogique ↗
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
-                        <div className="md:w-1/2 bg-gray-800 flex items-center justify-center border-t md:border-t-0 md:border-l border-gray-700 p-8">
-                            <div className="text-center w-full">
-                                <div className="text-gray-400 italic text-sm font-medium mb-4">
-                                    Aperçu de l’interface du jeu
+                        {/* PROJECT 2: LE VULGARISATEUR SCIENTIFIQUE */}
+                        <article className="bg-gray-50 rounded-2xl overflow-hidden border border-gray-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div className="bg-blue-50/70 p-4 border-b border-gray-200/80">
+                                    <div className="h-44 rounded-xl bg-white border border-blue-100 overflow-hidden flex items-center justify-center">
+                                        <img
+                                            src="vulgarisateur.jpeg"
+                                            alt="Illustration métaphorique d’un cerveau générée par Le Vulgarisateur Scientifique"
+                                            className="w-full h-full object-contain"
+                                        />
+                                    </div>
                                 </div>
-                                <div className="w-full h-48 md:h-64 rounded-2xl bg-gray-900 border border-gray-700 overflow-hidden flex items-center justify-center">
-                                    <img 
-                                        src="photo1.jpg" 
-                                        alt="Capture d’écran du module Le Grand Tri de Genève" 
-                                        className="screenshot-img"
-                                    />
+
+                                <div className="p-6">
+                                    <div className="text-blue-600 text-[10px] font-bold uppercase tracking-widest mb-1.5">
+                                        Prototype EdTech &amp; IA • Cours de FOU (UNIGE)
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-2.5">Le Vulgarisateur Scientifique</h3>
+
+                                    <p className="text-gray-700 text-xs leading-relaxed mb-3">
+                                        Prototype d’application web qui traduit le jargon académique en explications simples
+                                        et génère une illustration métaphorique sur mesure pour un public novice.
+                                    </p>
+
+                                    <p className="text-gray-600 text-xs leading-relaxed mb-3">
+                                        <span className="font-semibold text-gray-900">Approche :</span> Inspiré de #MT180 et
+                                        développé en Python (Streamlit + OpenAI API) comme outil « bac à sable » pour
+                                        s’entraîner à la médiation scientifique et trouver de bonnes métaphores.
+                                    </p>
+
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {["Python", "Streamlit", "OpenAI API", "Vulgarisation"].map(tag => (
+                                            <span key={tag}
+                                                  className="text-[9px] font-bold uppercase px-2 py-0.5 bg-white border border-gray-200 text-gray-500 rounded">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    {/* PROJECT 2: LE VULGARISATEUR SCIENTIFIQUE */}
-                    <div className="bg-gray-50 rounded-3xl overflow-hidden border border-gray-200 shadow-sm flex flex-col md:flex-row">
-                        <div className="md:w-1/2 p-10 md:p-16">
-                            <div className="text-blue-600 text-[10px] font-bold uppercase tracking-widest mb-2">
-                                Prototype EdTech & IA • Cours de FOU (Programme Horizon académique, UNIGE)
-                            </div>
-                            <h3 className="text-3xl font-bold text-gray-900 mb-4">Le Vulgarisateur Scientifique</h3>
-
-                            <p className="text-gray-700 mb-4 leading-relaxed text-sm">
-                                Prototype d’application web qui traduit le jargon académique en explications simples
-                                et génère une illustration métaphorique sur mesure pour un public novice.
-                            </p>
-
-                            <p className="text-gray-600 mb-4 leading-relaxed text-sm">
-                                <span className="font-semibold text-gray-900">Contexte.</span> Inspiré par le concours
-                                #MT180 et le cours de Français sur Objectifs Universitaires (UNIGE), ce projet passe de
-                                la théorie à la pratique en explorant l’apport de l’IA générative à la médiation
-                                scientifique.
-                            </p>
-
-                            <p className="text-gray-600 mb-6 leading-relaxed text-sm">
-                                <span className="font-semibold text-gray-900">Approche.</span> Développé en Python
-                                avec Streamlit et l’API OpenAI comme un outil « bac à sable » pour s’entraîner à la
-                                vulgarisation et trouver rapidement des métaphores visuelles adaptées.
-                            </p>
-
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {["Python", "Streamlit", "OpenAI API", "Vulgarisation", "EdTech"].map(tag => (
-                                    <span key={tag}
-                                          className="text-[10px] font-bold uppercase px-2.5 py-1 bg-white border border-gray-200 text-gray-500 rounded">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-4">
+                            <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-3">
                                 <a href="https://titova-olha-vulgarisateur-app-u3s8tk.streamlit.app/"
                                    target="_blank" rel="noreferrer"
-                                   className="inline-block bg-blue-600 text-white px-6 py-3 rounded-full text-sm font-bold hover:bg-blue-700 transition">
+                                   className="inline-block bg-blue-600 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-blue-700 transition">
                                     Tester l’application ↗
                                 </a>
                                 <a href="https://github.com/titova-olha/vulgarisateur"
                                    target="_blank" rel="noreferrer"
                                    className="inline-block text-xs font-semibold text-gray-600 underline-offset-2 hover:underline">
-                                    Voir le code sur GitHub ↗
+                                    Code sur GitHub ↗
                                 </a>
                             </div>
-                        </div>
-
-                        <div className="md:w-1/2 bg-blue-50/60 flex items-center justify-center border-t md:border-t-0 md:border-l border-gray-200 p-8 md:p-12">
-                            <div className="text-center w-full max-w-sm">
-                                <div className="text-gray-500 italic text-sm font-medium mb-4">
-                                    Exemple d’illustration générée (psychologie cognitive)
-                                </div>
-                                <div className="w-full aspect-square rounded-2xl bg-white border border-blue-100 shadow-md overflow-hidden">
-                                    <img
-                                        src="vulgarisateur.jpeg"
-                                        alt="Illustration métaphorique d’un cerveau générée par Le Vulgarisateur Scientifique"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </div>
-                        </div>
+                        </article>
                     </div>
                 </section>
 
-                {/* TECH LAB: EX6 FIRST */}
-                <section className="max-w-6xl mx-auto px-6 py-16">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
-                        Laboratoire Technique (STIC – MALTT, UNIGE)
-                    </h2>
-                    <p className="text-sm text-gray-500 mb-8 max-w-3xl">
-                        Exercices réalisés dans le cadre du cours STIC I (Sciences et Technologies de l'Information et de la
-                        Communication) du Master MALTT à l’Université de Genève. Ils explorent différentes manières
-                        d’articuler outils web, clarté visuelle et objectifs pédagogiques.
-                    </p>
+                {/* TECH LAB — СЕТКА 2x2 */}
+                <section className="max-w-5xl mx-auto px-5 py-8 border-t border-gray-100">
+                    <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 mb-5">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+                            Laboratoire Technique (STIC – MALTT, UNIGE)
+                        </h2>
+                        <p className="text-xs text-gray-400">
+                            Exercices explorant outils web, clarté visuelle et objectifs pédagogiques.
+                        </p>
+                    </div>
 
-                    <div className="project-grid">
+                    <div className="grid md:grid-cols-2 gap-4">
                         <ProjectSmall
                             title="Comprendre la LAMal – Atelier Santé"
-                            desc="Présentation interactive réalisée avec Reveal.js et Chart.js pour expliquer les bases de l’assurance maladie (LAMal) à des adultes participant à un atelier d’introduction à la vie à Genève."
+                            desc="Présentation interactive (Reveal.js et Chart.js) expliquant les bases de l’assurance maladie à des adultes participant à un atelier d’introduction à la vie à Genève."
                             link="https://tecfaetu.unige.ch/etu-maltt/freya/titova4/stic-1/ex6/dispositif/index.html"
                             tags={["Reveal.js", "Chart.js", "Atelier Santé"]}
                         />
                         <ProjectSmall
                             title="Flashcards Interactives"
-                            desc="Prototype de cartes mémoire interactives en JavaScript pour soutenir l’auto-apprentissage de notions clés, avec une logique de répétition espacée simple."
+                            desc="Prototype de cartes mémoire interactives en JavaScript pour soutenir l’auto-apprentissage de notions clés avec une logique de répétition espacée."
                             link="https://tecfaetu.unige.ch/etu-maltt/freya/titova4/stic-1/ex2/dispositif/index.html"
                             tags={["JavaScript", "Auto-apprentissage", "Répétition espacée"]}
                         />
                         <ProjectSmall
                             title="Visualisation SVG"
-                            desc="Utilisation d’éléments SVG interactifs pour présenter des informations de manière visuelle, en rendant la navigation plus intuitive pour l’apprenant·e."
+                            desc="Éléments SVG interactifs pour présenter des informations de manière visuelle et rendre la navigation plus intuitive pour l’apprenant·e."
                             link="https://tecfaetu.unige.ch/etu-maltt/freya/titova4/stic-1/ex3/dispositif/index.html"
                             tags={["SVG", "Visualisation", "UX Pédagogique"]}
                         />
                         <ProjectSmall
                             title="Art & Intégration (Projet ERGO – Figma, en duo)"
-                            desc="Prototype Figma co-conçu avec une collègue dans le cadre d’un projet d’ergonomie : parcours utilisateur, architecture de l’information et premières pistes de recherche UX auprès de publics en transition."
+                            desc="Prototype Figma co-conçu en ergonomie : parcours utilisateur, architecture de l’information et recherche UX auprès de publics en transition."
                             link="https://www.figma.com/proto/MdKnxA2UyosnjYp5B2sp4V/Projet-Art-et-Int%C3%A9gration?page-id=382%3A509&node-id=382-675"
                             tags={["Ergonomie", "UX Research", "Travail en équipe"]}
                         />
                     </div>
                 </section>
 
-                {/* COLLABORATIONS & CONTACT */}
-                <section id="collab" className="max-w-6xl mx-auto px-6 pb-16">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">
-                        Collaborations & Opportunités
-                    </h2>
-                    <p className="text-sm text-gray-600 leading-relaxed max-w-3xl mb-4">
-                        Je m’intéresse tout particulièrement aux projets qui visent à rendre des contenus complexes
-                        (administratifs, financiers, liés à la vie quotidienne) plus compréhensibles pour des adultes,
-                        à l’aide d’outils numériques simples.
-                    </p>
-                    <p className="text-sm text-gray-600 leading-relaxed max-w-3xl mb-6">
-                        Si vous travaillez dans une institution publique, une association ou une organisation à Genève
-                        et que vous cherchez à tester de nouveaux formats de formation pour adultes, je serai ravie
-                        d’en discuter.
-                    </p>
+                {/* COLLABORATIONS & CONTACT — КОМПАКТНАЯ ПЛАШКА */}
+                <section id="collab" className="max-w-5xl mx-auto px-5 py-8">
+                    <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div className="max-w-2xl">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                                Collaborations &amp; Opportunités
+                            </h2>
+                            <p className="text-xs text-gray-600 leading-relaxed">
+                                Je m’intéresse aux projets qui rendent des contenus complexes plus compréhensibles pour des adultes 
+                                à l’aide d’outils numériques simples. Institution publique, association ou organisation à Genève : 
+                                je serai ravie d’échanger sur de nouveaux formats de formation.
+                            </p>
+                        </div>
 
-                    <div className="flex flex-wrap items-center gap-4 text-sm">
-                        <a href="https://www.linkedin.com/in/olhatitova/"
-                           target="_blank" rel="noreferrer"
-                           className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-600 text-blue-600 font-semibold hover:bg-blue-50 transition">
-                            Me contacter sur LinkedIn ↗
-                        </a>
-                        <span className="text-gray-400 text-xs">
-                            Email (sur demande) • Genève, Suisse
-                        </span>
+                        <div className="flex flex-col items-start md:items-end shrink-0 gap-1.5">
+                            <a href="https://www.linkedin.com/in/olhatitova/"
+                               target="_blank" rel="noreferrer"
+                               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">
+                                Me contacter sur LinkedIn ↗
+                            </a>
+                            <span className="text-gray-400 text-[11px]">
+                                Email (sur demande) • Genève, Suisse
+                            </span>
+                        </div>
                     </div>
                 </section>
 
-                <footer className="py-12 border-t border-gray-100 text-center">
+                <footer className="py-6 border-t border-gray-100 text-center">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-300">
                         Olha Titova — 2026 — Genève, Suisse
                     </p>
